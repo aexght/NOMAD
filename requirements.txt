@@ -1,0 +1,17 @@
+# Project NOMAD — Offline Baseline Runtime Dependencies
+# Requires Python 3.11+
+
+# Local LLM Inference
+llama-cpp-python>=0.3.0
+
+# Offline Speech-to-Text & Text-to-Speech
+faster-whisper>=1.1.0
+kokoro-onnx>=0.4.0
+
+# Audio I/O & Signal Processing
+sounddevice>=0.5.0
+numpy>=1.26.0
+scipy>=1.11.0
+
+# Read-only Local System Inspection
+psutil>=5.9.0

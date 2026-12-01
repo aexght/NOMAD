@@ -1,0 +1,97 @@
+{
+    "app": {
+        "name": "Project Nomad",
+        "version": "0.1.0",
+        "debug": false
+    },
+    "ai": {
+        "provider": "llama_cpp",
+        "model": "models/Qwen3-4B-Q4_K_M.gguf",
+        "context_size": 4096,
+        "temperature": 0.7,
+        "max_tokens": 1024,
+        "voice_max_tokens": 1024,
+        "timeout_seconds": 180.0,
+        "threads": 4,
+        "gpu_layers": 0,
+        "response_deadline_ms": 12000,
+        "acknowledgement_text": "Give me a second.",
+        "repeat_penalty": 1.15
+    },
+    "memory": {
+        "enabled": true,
+        "max_results": 8,
+        "extraction": {
+            "enabled": true,
+            "temperature": 0.2,
+            "max_tokens": 1024,
+            "timeout_seconds": 45.0,
+            "queue_max_size": 10
+        }
+    },
+    "speech": {
+        "wake_enabled": true,
+        "wake_phrases": [
+            "hey nomad",
+            "nomad"
+        ],
+        "profile": {
+            "min_speech_ms": 150,
+            "min_silence_ms": 500,
+            "max_recording_ms": 10000,
+            "pre_roll_chunks": 3,
+            "barge_in_min_speech_ms": 400,
+            "barge_in_snr_db": 10.0
+        },
+        "vad": {
+            "end_of_utterance_ms": 2500,
+            "end_of_utterance_min_ms": 2000,
+            "end_of_utterance_max_ms": 3000,
+            "wake_silence_ms": 600,
+            "max_utterance_ms": 30000,
+            "coupling_factor": 0.15,
+            "barge_in_snr": 10.0
+        },
+        "voice_identity": {
+            "enabled": true,
+            "threshold": 0.82,
+            "profile_path": "memory_data/identity/speaker_profile.npz"
+        },
+        "personalization": {
+            "enabled": true,
+            "corrections": {
+                "rem": "RAM"
+            }
+        },
+        "stt": {
+            "enabled": true,
+            "model": "base",
+            "beam_size": 5,
+            "temperature": 0.0,
+            "condition_on_previous_text": false,
+            "language": "en",
+            "confidence_threshold": -0.65,
+            "no_speech_threshold": 0.6,
+            "compression_ratio_threshold": 2.4,
+            "vad_filter": true
+        },
+        "tts": {
+            "enabled": true,
+            "voice": "af_nicole",
+            "base_speed": 1.0
+        },
+        "voice_mode": {
+            "enabled": true,
+            "conversation_timeout_seconds": 30.0
+        }
+    },
+    "personality": {
+        "active": "nomad"
+    },
+    "mood": {
+        "enabled": true
+    },
+    "logging": {
+        "level": "INFO"
+    }
+}

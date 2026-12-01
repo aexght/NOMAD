@@ -1,0 +1,19 @@
+{
+    "app": {
+        "debug": false
+    },
+    "ai": {
+        "threads": 4,
+        "gpu_layers": 0
+    },
+    "speech": {
+        "voice_identity": {
+            "enabled": true,
+            "threshold": 0.82,
+            "profile_path": "memory_data/identity/speaker_profile.npz"
+        }
+    },
+    "logging": {
+        "level": "INFO"
+    }
+}
